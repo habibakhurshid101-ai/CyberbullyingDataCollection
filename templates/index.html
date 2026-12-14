@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyberbullying Data Collection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #173b70;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 22px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .consent {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .consent input {
+            margin-top: 3px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #173b70;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #24559a;
+        }
+
+        .message {
+            background: #e4f7e9;
+            color: #17652c;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 7px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Cyberbullying Detection Survey</h1>
+
+    <p class="description">
+        Help us collect data for our university
+        Artificial Intelligence project.
+        Your response will help us study cyberbullying
+        on social media.
+    </p>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST">
+
+        <label for="comment">
+            Enter Social Media Comment:
+        </label>
+
+        <textarea
+            id="comment"
+            name="comment"
+            placeholder="Enter a social media comment..."
+            maxlength="2000"
+            required
+        ></textarea>
+
+        <label for="category">
+            Select Cyberbullying Category:
+        </label>
+
+        <select id="category" name="category" required>
+
+            <option value="">-- Select Category --</option>
+
+            {% for category in categories %}
+                <option value="{{ category }}">
+                    {{ category.replace("_", " ").title() }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label class="consent">
+            <input
+                type="checkbox"
+                name="consent"
+                value="yes"
+                required
+            >
+
+            I agree to submit this response for
+            academic research. I have removed any
+            personal identifying information.
+        </label>
+
+        <button type="submit">
+            Submit Response
+        </button>
+
+    </form>
+
+    <div class="footer">
+        CS-331 Artificial Intelligence Project
+    </div>
+
+</div>
+
+</body>
+</html>
